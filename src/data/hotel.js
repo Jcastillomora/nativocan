@@ -2,44 +2,86 @@ export const hotelFeatures = [
   {
     id: "instalaciones",
     title: "Instalaciones Amplias y Seguras",
-    description: "Espacios diseñados especialmente para el confort y seguridad de tu perro. Áreas individuales y grupales con ventilación, iluminación natural y temperatura controlada.",
+    description: "Espacios diseñados especialmente para el confort y seguridad de tu perro.",
     image: "/images/hotel/instalaciones.jpg", // TODO: Replace with real image
-    icon: "🏢"
+    icon: "🏢",
+    duration: "Disponible 24/7",
+    highlights: [
+      "Áreas individuales",
+      "Ventilación natural",
+      "Temperatura controlada",
+      "Iluminación adecuada"
+    ]
   },
   {
     id: "atencion-247",
     title: "Atención Personalizada 24/7",
-    description: "Personal capacitado disponible todo el día para cuidar de tu mejor amigo. Monitoreo continuo y atención inmediata a cualquier necesidad.",
+    description: "Personal capacitado disponible todo el día para cuidar de tu mejor amigo.",
     image: "/images/hotel/atencion.jpg", // TODO: Replace with real image
-    icon: "❤️"
+    icon: "❤️",
+    duration: "Siempre disponible",
+    highlights: [
+      "Monitoreo continuo",
+      "Atención inmediata",
+      "Personal capacitado",
+      "Cuidado profesional"
+    ]
   },
   {
     id: "juego",
     title: "Áreas de Juego Supervisadas",
-    description: "Espacios al aire libre y techados para que tu perro se ejercite y socialice bajo supervisión profesional. Juegos y actividades diarias.",
+    description: "Espacios al aire libre y techados para que tu perro se ejercite y socialice.",
     image: "/images/hotel/juego.jpg", // TODO: Replace with real image
-    icon: "🎾"
+    icon: "🎾",
+    duration: "Actividades diarias",
+    highlights: [
+      "Supervisión profesional",
+      "Áreas techadas",
+      "Espacios al aire libre",
+      "Socialización segura"
+    ]
   },
   {
     id: "alimentacion",
     title: "Alimentación de Calidad",
-    description: "Respetamos la dieta de tu perro o proporcionamos alimento premium. Horarios establecidos y dietas especiales si es necesario.",
+    description: "Respetamos la dieta de tu perro o proporcionamos alimento premium.",
     image: "/images/hotel/alimentacion.jpg", // TODO: Replace with real image
-    icon: "🍖"
+    icon: "🍖",
+    duration: "Horarios establecidos",
+    highlights: [
+      "Alimento premium",
+      "Dietas especiales",
+      "Tu propia comida",
+      "Horarios regulares"
+    ]
   },
   {
     id: "seguridad",
     title: "Cámaras de Seguridad",
-    description: "Instalaciones monitoreadas con cámaras 24/7 para la seguridad de todos los huéspedes. Protocolos estrictos de entrada y salida.",
+    description: "Instalaciones monitoreadas con cámaras 24/7 para la seguridad de todos.",
     image: "/images/hotel/seguridad.jpg", // TODO: Replace with real image
-    icon: "📹"
+    icon: "📹",
+    duration: "Monitoreo 24/7",
+    highlights: [
+      "Cámaras en todas las áreas",
+      "Protocolos de entrada",
+      "Protocolos de salida",
+      "Seguridad garantizada"
+    ]
   },
   {
     id: "grooming",
     title: "Servicio de Grooming",
-    description: "Baño, corte de uñas, cepillado y más. Tu perro regresa a casa limpio y feliz. Servicio opcional con cargo adicional.",
+    description: "Baño, corte de uñas, cepillado y más. Tu perro regresa limpio y feliz.",
     image: "/images/hotel/grooming.jpg", // TODO: Replace with real image
-    icon: "✂️"
+    icon: "✂️",
+    duration: "Servicio opcional",
+    highlights: [
+      "Baño completo",
+      "Corte de uñas",
+      "Cepillado profesional",
+      "Productos de calidad"
+    ]
   }
 ];
 

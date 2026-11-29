@@ -6,7 +6,6 @@ const videoSrc = '/gemini_generated_video_6b9e22c2.mp4';
 const title = 'Centro de Desarrollo Canino Nativocan';
 const subtitle = 'Adiestramiento profesional y hotel de primera clase';
 const brandMark = 'NATIVOCAN';
-const scrollHint = 'DESPLÁZATE';
 ---
 
 <section
@@ -43,14 +42,6 @@ const scrollHint = 'DESPLÁZATE';
     <a href="#hotel">Hotel</a>
     <a href="#contacto">Contacto</a>
   </nav>
-
-  <!-- Scroll hint -->
-  <div class="hero-hint" id="hero-hint">
-    <span>{scrollHint}</span>
-    <svg width="14" height="18" viewBox="0 0 14 18">
-      <path d="M7 1 L7 17 M2 12 L7 17 L12 12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-  </div>
 
   <!-- WhatsApp CTA that appears with brand -->
   <div class="hero-cta" id="hero-cta">
@@ -279,41 +270,6 @@ const scrollHint = 'DESPLÁZATE';
     color: #fff4e8;
   }
 
-  .hero-hint {
-    position: absolute;
-    left: 50%;
-    bottom: clamp(20px, 6vh, 48px);
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: rgba(255, 244, 232, 0.75);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    font-size: clamp(10px, 1.4vw, 12px);
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-    z-index: 4;
-    opacity: 1;
-  }
-
-  .hero-hint svg {
-    animation: bounce 1.6s ease-in-out infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% {
-      transform: translateY(0);
-      opacity: 0.5;
-    }
-    50% {
-      transform: translateY(5px);
-      opacity: 1;
-    }
-  }
-
   .hero-progress-track {
     position: absolute;
     left: 0;
@@ -384,12 +340,11 @@ const scrollHint = 'DESPLÁZATE';
   const section = document.querySelector('[data-scroll-video-hero]');
   const video = document.getElementById('hero-video');
   const titleEl = document.getElementById('hero-title');
-  const hintEl = document.getElementById('hero-hint');
   const brandEl = document.getElementById('hero-brand');
   const ctaEl = document.getElementById('hero-cta');
   const progressBar = document.getElementById('hero-progress-bar');
 
-  if (section && video && titleEl && brandEl && ctaEl && progressBar && hintEl) {
+  if (section && video && titleEl && brandEl && ctaEl && progressBar) {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     // Configuration
@@ -468,11 +423,6 @@ const scrollHint = 'DESPLÁZATE';
         titleEl.style.opacity = String(t);
         titleEl.style.transform = `translateY(${(1 - t) * -24}px) scale(${0.96 + t * 0.04})`;
         titleEl.style.filter = `blur(${(1 - t) * 10}px)`;
-      }
-
-      // Hide hint after scrolling starts
-      if (hintEl) {
-        hintEl.style.opacity = hasScrolled ? '0' : '1';
       }
 
       // Animate brand mark
