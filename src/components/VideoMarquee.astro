@@ -1,0 +1,187 @@
+---
+// Videos disponibles en /public
+const videos = [
+  { title: 'Video 1', src: '/252178c1-9165-493d-a2f8-d6cb325997bf.MP4' },
+  { title: 'Video 2', src: '/35e919f7-40ad-4cab-9a6f-835677ba77d3.MP4' },
+  { title: 'Video 3', src: '/7a16d30f-b4f8-4273-95b5-a9f73df22559.MP4' },
+  { title: 'Video 4', src: '/937d5135-4243-40ee-b103-94099c839f43.MP4' },
+  { title: 'Video 5', src: '/9e7205c2-0200-4e76-b042-42a7edaf50fe.MP4' },
+  { title: 'Video 6', src: '/c566baab-4d17-4931-a92e-996dcef9e9d5.MP4' },
+  { title: 'Video 7', src: '/c7fb70fb-45ef-42cf-a4df-a5cec0f21b8a.MP4' },
+  { title: 'Video 8', src: '/IMG_1985.MOV' },
+  { title: 'Video 9', src: '/IMG_3057.MOV' },
+  { title: 'Video 10', src: '/IMG_3063.MOV' },
+];
+---
+
+<section class="video-marquee-section">
+  <div class="marquee-container">
+    <div class="marquee-track">
+      <!-- Primera repetición -->
+      {videos.map((video) => (
+        <div class="video-card">
+          <video
+            aria-label={video.title}
+            class="video-element"
+            src={video.src}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+      ))}
+      <!-- Segunda repetición para efecto infinito -->
+      {videos.map((video) => (
+        <div class="video-card">
+          <video
+            aria-label={video.title}
+            class="video-element"
+            src={video.src}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .video-marquee-section {
+    width: 100%;
+    overflow: hidden;
+    background: #0a0a0a;
+    padding: 4rem 0;
+    position: relative;
+  }
+
+  .marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 1.5rem;
+    animation: marquee 40s linear infinite;
+    will-change: transform;
+  }
+
+  /* Pausa la animación al hacer hover */
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .video-card {
+    flex-shrink: 0;
+    width: 320px;
+    height: 470px;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #1a1a1a;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .video-element {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-50% - 0.75rem));
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .video-marquee-section {
+      padding: 2rem 0;
+    }
+
+    .video-card {
+      width: 240px;
+      height: 360px;
+    }
+
+    .marquee-track {
+      gap: 1rem;
+      animation: marquee 30s linear infinite;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-50% - 0.5rem));
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .video-card {
+      width: 200px;
+      height: 300px;
+    }
+
+    .marquee-track {
+      gap: 0.75rem;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-50% - 0.375rem));
+      }
+    }
+  }
+
+  /* Optimización de rendimiento */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Mejora de rendimiento: pausar videos que no están visibles
+  const observerOptions = {
+    root: null,
+    rootMargin: '50px',
+    threshold: 0.1
+  };
+
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target as HTMLVideoElement;
+      if (entry.isIntersecting) {
+        video.play().catch(() => {
+          // Silently handle autoplay restrictions
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, observerOptions);
+
+  // Observar todos los videos
+  document.querySelectorAll('.video-element').forEach(video => {
+    videoObserver.observe(video);
+  });
+</script>
